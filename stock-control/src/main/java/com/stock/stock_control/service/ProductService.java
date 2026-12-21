@@ -7,14 +7,17 @@ import org.springframework.http.ResponseEntity;
 import com.stock.stock_control.request.ProductRequest;
 import com.stock.stock_control.request.update.ProductReqUpdate;
 import com.stock.stock_control.response.ProductResponse;
+import com.stock.stock_control.response.StockMovementResponse;
 
 import jakarta.validation.Valid;
 
 public interface ProductService {
 
-	List<ProductResponse> allProduct();
+	List<ProductResponse> allProduct(Boolean active);
 	
-	ResponseEntity<List<ProductResponse>> findByCategory(String categoryName);
+	ResponseEntity<ProductResponse> findProduct(Long idProduct);
+	
+	ResponseEntity<List<ProductResponse>> findByCategory(String categoryName, Boolean active);
 
 	ResponseEntity<ProductResponse> saveNewProduct(@Valid ProductRequest dto, Long categoryId);
 	
@@ -24,6 +27,7 @@ public interface ProductService {
 
 	ResponseEntity<ProductResponse> deactivateProduct(Long id);
 
-	ResponseEntity<Void> deleteProduct(Long id);
+	ResponseEntity<StockMovementResponse> removeProduct(Long idProduct);
+
 	
 }

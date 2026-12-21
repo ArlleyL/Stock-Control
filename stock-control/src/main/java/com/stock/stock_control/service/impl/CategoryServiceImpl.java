@@ -6,8 +6,9 @@ import java.util.Objects;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-import com.stock.stock_control.exceptions.ConflitException;
+import com.stock.stock_control.exceptions.ConflictException;
 import com.stock.stock_control.exceptions.NotFoundException;
 import com.stock.stock_control.mapstruct.CategoryMapper;
 import com.stock.stock_control.model.Category;
@@ -24,13 +25,28 @@ public class CategoryServiceImpl implements CategoryService{
 	@Autowired
 	private CategoryRepository categoryRepository;
 	@Autowired
-	private CategoryMapper mapper;
+	private CategoryMapper categoryMapper;
 	@Autowired
 	private ProductRepository productRepository;
 	
 	@Override
-	public ResponseEntity<List<CategoryResponse>> AllCategories(){
-		return ResponseEntity.ok(mapper.allCategory(categoryRepository.findAll()));
+	@Transactional(readOnly=true)
+	public ResponseEntity<List<CategoryResponse>> AllCategories(Boolean active){
+		List<Category> categories = categoryRepository.findAll();
+		
+		if(active != null) {
+			categories = categoryRepository.findByActive(active);
+		}
+		
+		return ResponseEntity.ok(categoryMapper.allCategory(categories));
+	}
+	
+	@Override
+	@Transactional(readOnly=true)
+	public ResponseEntity<CategoryResponse> findCategoryById(Long idCategory) {
+		Category category = categoryRepository.findById(idCategory).orElseThrow(()->new NotFoundException("Categoria não encontrado"));
+		
+		return ResponseEntity.ok(categoryMapper.toResponse(category));
 	}
 	
 	@Override
@@ -42,43 +58,43 @@ public class CategoryServiceImpl implements CategoryService{
 		
 		if(allCategories.size() >= 20) throw new IllegalArgumentException("Limite de categorías atingido");
 		
-		return ResponseEntity.ok(mapper.toResponse(categoryRepository.save(mapper.toEntity(dto))));
+		return ResponseEntity.ok(categoryMapper.toResponse(categoryRepository.save(categoryMapper.toEntity(dto))));
 	}
 	
 	@Override
 	public ResponseEntity<CategoryResponse> updateCategory(Long id, CategoryReqUpdate req){
 		Category categoryExists = categoryRepository.findById(id).orElseThrow(()->new NotFoundException("Categoría não encontrada"));
-		mapper.updateEntity(req, categoryExists);
+		categoryMapper.updateEntity(req, categoryExists);
 		
 		Category categorySameName = categoryRepository.findByName(req.getName());
 		
 		if(Objects.nonNull(categorySameName)) {
-			throw new ConflitException("Há uma categoría existente com esse nome");
+			throw new ConflictException("Há uma categoría existente com esse nome");
 		}
 		
-		return ResponseEntity.ok(mapper.toResponse(categoryRepository.save(categoryExists)));
+		return ResponseEntity.ok(categoryMapper.toResponse(categoryRepository.save(categoryExists)));
 	}
 	
 	@Override
 	public ResponseEntity<CategoryResponse> activateCategory(Long id) {
 		Category category = categoryRepository.findById(id).orElseThrow(()->new NotFoundException("Categoria não encontrada"));
 		
-		if(category.getActive().equals(true)) throw new ConflitException("O produto já está ativo");
+		if(category.getActive().equals(true)) throw new ConflictException("O produto já está ativo");
 		
 		category.setActive(true);
 		
-		return ResponseEntity.ok(mapper.toResponse(categoryRepository.save(category)));
+		return ResponseEntity.ok(categoryMapper.toResponse(categoryRepository.save(category)));
 	}
 
 	@Override
 	public ResponseEntity<CategoryResponse> deactivateCategory(Long id) {
 		Category category = categoryRepository.findById(id).orElseThrow(()->new NotFoundException("Categoria não encontrada"));
 		
-		if(category.getActive().equals(false)) throw new ConflitException("O produto já está desativo");
+		if(category.getActive().equals(false)) throw new ConflictException("O produto já está desativo");
 		
 		category.setActive(false);
 		
-		return ResponseEntity.ok(mapper.toResponse(categoryRepository.save(category)));
+		return ResponseEntity.ok(categoryMapper.toResponse(categoryRepository.save(category)));
 	}
 
 	@Override

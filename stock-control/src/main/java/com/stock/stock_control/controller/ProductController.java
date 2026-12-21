@@ -11,11 +11,13 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.stock.stock_control.request.ProductRequest;
 import com.stock.stock_control.request.update.ProductReqUpdate;
 import com.stock.stock_control.response.ProductResponse;
+import com.stock.stock_control.response.StockMovementResponse;
 import com.stock.stock_control.service.ProductService;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -24,20 +26,25 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/product")
-@Tag(name="Produtos", description="Cadastro de produtos a serem comercializados")
+@Tag(name="Produtos", description="Cadastro de catálogo de produtos a serem comercializados")
 public class ProductController {
 	@Autowired
 	private ProductService productService;
 	
 	@GetMapping("/all")
-	@Operation(summary="Listar Produtos", description="lista todos os produtos cadastrados de categorias mescladas")
-	public List<ProductResponse> findAllProducts() {
-		return productService.allProduct();
+	@Operation(summary="Listar Produtos", description="lista todos os produtos cadastrados de categorias mescladas. Também possível exibir apenas produto ativos ou desativados")
+	public List<ProductResponse> findAllProducts(@RequestParam(required=false) Boolean active) {
+		return productService.allProduct(active);
+	}
+	@GetMapping("/find/{idProduct}")
+	@Operation(summary="Encontrar Produto", description="busca o produto pelo id")
+	public ResponseEntity<ProductResponse> findProduct(@PathVariable Long idProduct){
+		return productService.findProduct(idProduct);
 	}
 	@GetMapping("/category/{categoryName}")
-	@Operation(summary="Produtos por categoria", description="lista todos os produtos a partir da categoria")
-	public ResponseEntity<List<ProductResponse>> findByCategory(@PathVariable String categoryName){
-		return productService.findByCategory(categoryName);
+	@Operation(summary="Produtos por categoria", description="lista todos os produtos a partir da categoria. Também possível exibir apenas produto ativos ou desativados")
+	public ResponseEntity<List<ProductResponse>> findByCategory(@PathVariable String categoryName, @RequestParam(required=false) Boolean active){
+		return productService.findByCategory(categoryName, active);
 	}
 	@PostMapping("/save/{categoryId}")
 	@Operation(summary="Salvar Produto", description="salva um novo produto por categoria")
@@ -45,7 +52,7 @@ public class ProductController {
 		return productService.saveNewProduct(dto, categoryId);
 	}
 	@PatchMapping("/update/{id}")
-	@Operation(summary="Atualizar Produto", description="atualiza algumas informações do produto")
+	@Operation(summary="Atualizar Produto", description="atualiza parcialmente as informações do produto")
 	public ResponseEntity<ProductResponse> updateProduct(@RequestBody @Valid ProductReqUpdate req, @PathVariable Long id){
 		return productService.updateProduct(req, id);
 	}
@@ -55,13 +62,13 @@ public class ProductController {
 		return productService.ativateProduct(id);
 	}
 	@PatchMapping("/deactivate/{id}")
-	@Operation(summary="Desativar Producto", description="desativa a disponilidade do produto e não pode ser comercializado")
+	@Operation(summary="Desativar Produto", description="desativa a disponilidade do produto e não pode ser comercializado")
 	public ResponseEntity<ProductResponse> deactivateProduct(@PathVariable Long id){
 		return productService.deactivateProduct(id);
 	}
-	@DeleteMapping("/delete/{id}")
-	@Operation(summary="Deletar Produto", description="deleta o produto e os lotes vinculados ao objeto")
-	public ResponseEntity<Void> deleteProduct(@PathVariable Long id){
-		return productService.deleteProduct(id);
+	@DeleteMapping("/remove/{idProduct}")
+	@Operation(summary="Remover Produto", description="remove o produto de circulação, mas continua no sistema")
+	public ResponseEntity<StockMovementResponse> removeProduct(@PathVariable Long idProduct){
+		return productService.removeProduct(idProduct);
 	}
 }

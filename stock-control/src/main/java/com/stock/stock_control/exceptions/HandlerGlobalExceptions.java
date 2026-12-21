@@ -45,8 +45,20 @@ public class HandlerGlobalExceptions {
 		
 		return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
 	}
-	@ExceptionHandler(ConflitException.class)
-	public ResponseEntity<Object> handlerNotFoundException(ConflitException ex){
+	@ExceptionHandler(IllegalStateException.class)
+	public ResponseEntity<Object> handlerIllegalStateException(IllegalArgumentException ex){
+		Map<String, Object> body = new LinkedHashMap<>();
+		
+		body.put("timestamp", LocalDateTime.now());
+		body.put("status", HttpStatus.BAD_REQUEST);
+		body.put("erro", "estado inlegal");
+		body.put("message", ex.getMessage());
+		
+		return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
+	}
+	
+	@ExceptionHandler(ConflictException.class)
+	public ResponseEntity<Object> handlerNotFoundException(ConflictException ex){
 		Map<String, Object> body = new LinkedHashMap<>();
 		
 		body.put("timestamp", LocalDateTime.now());
@@ -56,4 +68,16 @@ public class HandlerGlobalExceptions {
 		
 		return new ResponseEntity<>(body, HttpStatus.CONFLICT);
 	}
+	@ExceptionHandler(EmptyObjectException.class)
+	public ResponseEntity<Object> handlerEmptyObjectException(EmptyObjectException ex){
+		Map<String, Object> body = new LinkedHashMap<>();
+		
+		body.put("timestamp", LocalDateTime.now());
+		body.put("status", HttpStatus.NO_CONTENT);
+		body.put("erro", "Objeto Vazio");
+		body.put("message", ex.getMessage());
+		
+		return new ResponseEntity<>(body, HttpStatus.NO_CONTENT);
+	}
+	
 }

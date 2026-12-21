@@ -8,7 +8,7 @@ import io.swagger.v3.oas.models.info.Info;
 import io.swagger.v3.oas.models.info.License;
 
 @Configuration
-public class SweggerConfig {
+public class SwaggerConfig {
 
 	@Bean
 	public OpenAPI customOpenApi() {

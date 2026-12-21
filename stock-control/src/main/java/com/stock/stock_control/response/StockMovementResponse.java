@@ -1,9 +1,8 @@
 package com.stock.stock_control.response;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-import com.stock.stock_control.enumerate.StockMovimentType;
+import com.stock.stock_control.enumerate.StockMovementType;
 import com.stock.stock_control.model.Batch;
 import com.stock.stock_control.model.User;
 
@@ -16,10 +15,10 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class StockMovimentResponse {
+public class StockMovementResponse {
 	 	private Long idStockMoviment;
-	    private StockMovimentType movementType;
-	    private BigDecimal quantity;
+	    private StockMovementType movementType;
+	    private Integer quantity;
 	    private LocalDateTime createdAt;
 	    private Batch batch;
 	    private User user;

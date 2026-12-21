@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.stock.stock_control.request.CategoryRequest;
@@ -31,8 +32,13 @@ public class CategoryController {
 	
 	@GetMapping("/all")
 	@Operation(summary="Listar Categorías", description="mostra todas as categorías existentes no banco de dados")
-	public ResponseEntity<List<CategoryResponse>> allCategories(){
-		return categoryService.AllCategories();
+	public ResponseEntity<List<CategoryResponse>> allCategories(@RequestParam Boolean active){
+		return categoryService.AllCategories(active);
+	}
+	@GetMapping("/find/{idCategory}")
+	@Operation(summary="Buscar Categoria", description="exibe uma categoria existente buscado pelo id")
+	public ResponseEntity<CategoryResponse> findCategoryById(@PathVariable Long idCategory){
+		return categoryService.findCategoryById(idCategory);
 	}
 	@PostMapping("/save")
 	@Operation(summary="Salvar Categoría", description="cria uma nova categoría e não permite mais de uma com o mesmo nome")

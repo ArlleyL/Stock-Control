@@ -12,9 +12,11 @@ import jakarta.validation.Valid;
 
 public interface CategoryService {
 
+	ResponseEntity<List<CategoryResponse>> AllCategories(Boolean active);
+	
+	ResponseEntity<CategoryResponse> findCategoryById(Long idCategory);
+	
 	ResponseEntity<CategoryResponse> saveNewCategory(CategoryRequest dto);
-
-	ResponseEntity<List<CategoryResponse>> AllCategories();
 
 	ResponseEntity<CategoryResponse> updateCategory(Long id, @Valid CategoryReqUpdate dto);
 	

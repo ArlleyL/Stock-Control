@@ -4,6 +4,8 @@ import java.math.BigDecimal;
 
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Digits;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -22,7 +24,7 @@ public class ProductReqUpdate {
 	    @Digits(integer = 3, fraction = 2, message = "formato de número inválido")
 	    private BigDecimal measure;
 
-	    @DecimalMin(value = "0.000", message = "O estoque mínimo não pode ser negativo")
-	    @Digits(integer = 9, fraction = 3, message = "O estoque mínimo possui formato inválido")
-	    private BigDecimal minimumStock;
+	    @Positive(message="O número deve ser positivo")
+	    @Max(value=99999, message="valor máximo atingido")
+	    private Integer minimumStock;
 }

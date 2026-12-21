@@ -20,7 +20,7 @@ public class User {
     private Long idUser;
 
     @Column(name = "username", nullable = false, length = 150)
-    private String name;
+    private String username;
 
     @Column(name = "email", unique = true, length = 150)
     private String email;

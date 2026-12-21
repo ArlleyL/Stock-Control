@@ -1,6 +1,8 @@
 package com.stock.stock_control.model;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -13,6 +15,8 @@ import jakarta.persistence.Table;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+
+import com.stock.stock_control.enumerate.UnitOfMeasureType;
 
 import jakarta.persistence.Column;
 
@@ -43,15 +47,16 @@ public class Product {
     @Column(name = "description", length = 255)
     private String description;
 
-    @Column(name = "unit_of_measure", nullable = false, length = 20)
-    private String unitOfMeasure;
+    @Column(name = "unit_of_measure", nullable = false)
+    @Enumerated(EnumType.STRING)
+    private UnitOfMeasureType unitOfMeasure;
     
     @Column(name="measure", nullable = false, precision=5, scale=2)
     private BigDecimal measure;
 
-    @Column(name = "minimum_stock", nullable = false, precision = 12, scale = 3)
-    private BigDecimal minimumStock;
-
+    @Column(name = "minimum_stock", nullable = false, precision = 5)
+    private Integer minimumStock;
+    
     @Column(name = "active", nullable = false)
     private Boolean active = true;
 

@@ -1,7 +1,6 @@
 package com.stock.stock_control.model;
 
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -26,13 +25,10 @@ public class Batch {
     @Column(name = "expiration_date", nullable=false)
     private LocalDate expirationDate;
     
-    @Column(name = "quantity_Received", nullable = false, precision = 3)
-    private BigDecimal quantityReceived;
-
-    @Column(name = "quantity_currenty", precision = 4)
-    private BigDecimal quantityCurrenty;
+    @Column(name = "quantity_currenty", precision = 5)
+    private Integer quantityCurrenty = 0;
     
-    @Column(name = "received_at", nullable = false)
+    @Column(name = "received_at")
     private LocalDateTime receivedAt;
 
     @Column(name = "active", nullable = false)
@@ -44,9 +40,17 @@ public class Batch {
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
+    
+    @Column(name = "update_at", nullable = false)
+    private LocalDateTime updatedAt;
 
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now();
+    }
+    @PreUpdate
+    protected void onUpdate() {
+    	updatedAt = LocalDateTime.now();
     }
 }

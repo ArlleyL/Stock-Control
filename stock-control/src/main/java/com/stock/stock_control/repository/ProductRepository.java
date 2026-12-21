@@ -15,4 +15,8 @@ public interface ProductRepository extends JpaRepository<Product, Long>{
 
 	Product findByNameAndBrand(String name, String brand);
 
+	List<Product> findByActive(Boolean active);
+
+	List<Product> findByCategoryAndActive(Category categoryByName, Boolean active);
+
 }

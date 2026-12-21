@@ -1,6 +1,5 @@
 package com.stock.stock_control.response;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -19,8 +18,7 @@ public class BatchResponse {
 	 	private Long idBatch;
 	    private String batchNumber;
 	    private LocalDate expirationDate;
-	    private BigDecimal quantityReceived;
-	    private BigDecimal quantityCurrenty;
+	    private Integer quantityCurrenty;
 	    private LocalDateTime receivedAt;
 	    private Boolean active;
 	    private Product product;

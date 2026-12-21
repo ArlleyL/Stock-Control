@@ -15,7 +15,7 @@ import lombok.Setter;
 @AllArgsConstructor
 public class UserResponse {
 	private Long idUser;
-    private String name;
+    private String username;
     //private String email;
     private UserRole role;
     private Boolean active;

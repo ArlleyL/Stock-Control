@@ -2,6 +2,8 @@ package com.stock.stock_control.request;
 
 import java.math.BigDecimal;
 
+import com.stock.stock_control.enumerate.UnitOfMeasureType;
+
 import jakarta.validation.constraints.*;
 import lombok.*;
 
@@ -21,17 +23,16 @@ public class ProductRequest {
     @Size(max = 255, message = "A descrição deve ter no máximo 255 caracteres")
     private String description;
 
-    @NotBlank(message = "A unidade de medida é obrigatória")
-    @Size(max = 20, message = "A unidade de medida deve ter no máximo 20 caracteres")
-    private String unitOfMeasure;
+    @NotNull(message = "A unidade de medida é obrigatória")
+    private UnitOfMeasureType unitOfMeasure;
     
     @NotNull(message = "a medida do produto é obrigatório")
     @Digits(integer = 3, fraction = 2, message = "formato de número inválido")
     private BigDecimal measure;
 
     @NotNull(message = "O estoque mínimo é obrigatório")
-    @DecimalMin(value = "0.000", message = "O estoque mínimo não pode ser negativo")
-    @Digits(integer = 9, fraction = 3, message = "O estoque mínimo possui formato inválido")
-    private BigDecimal minimumStock;
+    @Positive(message="O número deve ser positivo")
+    @Max(value=99999, message="valor máximo atingido")
+    private Integer minimumStock;
 
 }
